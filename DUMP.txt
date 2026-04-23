@@ -1,0 +1,11 @@
+-----------------------------------
+
+NODE DUMP LOG
+--! DUMP.txt !--
+
+ERROR: FAILED TO LOAD PAGE
+ERROR: VAULT INSECURE
+
+DUMP LOG ACCESS KEY INDENTIFCATION: entervault
+
+-----------------------------------

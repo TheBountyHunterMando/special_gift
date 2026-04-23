@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Archive Node</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>ARCHIVE NODE_01</h1>
+      <p class="subtitle">connection unstable...</p>
+
+      <!-- TERMINAL (phase 2) -->
+      <div class="terminal locked" id="terminal">
+        <p>> connection established</p>
+        <p>> loading: <span id="glitch">████████</span></p>
+        <p>> error: file missing</p>
+        <p class="hidden">Error Dump Log code: dump error log</p>
+      </div>
+
+      <!-- INPUT (phase 3) -->
+      <div id="input-area" class="locked">
+        <input type="text" id="input" placeholder="enter code..." />
+        <button onclick="checkCode()">submit</button>
+        <p id="response"></p>
+      </div>
+
+      <!-- DOWNLOAD BUTTON (final) -->
+      <div id="download-area" class="locked">
+        <a href="DUMP.txt" download>
+          <button>ACCESS FILE: DUMP.txt</button>
+        </a>
+      </div>
+    </div>
+
+    <script>
+      function checkCode() {
+        const input = document
+          .getElementById("input")
+          .value.toLowerCase()
+          .trim();
+        const response = document.getElementById("response");
+        const downloadArea = document.getElementById("download-area");
+
+        // 🧠 COMMAND: redirect
+        if (input === "entervault") {
+          response.innerText = "access granted...";
+          setTimeout(() => {
+            window.location.href = "hidden.html";
+          }, 1500);
+        }
+
+        // 📁 COMMAND: reveal download button
+        else if (input === "dump error log") {
+          response.innerText = "extracting log...";
+          downloadArea.classList.add("show");
+        } else {
+          response.innerText = "invalid input";
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        const el = document.getElementById("glitch");
+        const terminal = document.getElementById("terminal");
+        const inputArea = document.getElementById("input-area");
+        const downloadArea = document.getElementById("download-area");
+
+        const chars =
+          "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%^&*[]{}<>?/\\|~▒▓█";
+
+        let running = true;
+
+        function randomString(len) {
+          let out = "";
+          for (let i = 0; i < len; i++) {
+            out += chars[Math.floor(Math.random() * chars.length)];
+          }
+          return out;
+        }
+
+        // PHASE 1: glitch
+        const interval = setInterval(() => {
+          if (running) {
+            el.textContent = randomString(14);
+          }
+        }, 40);
+
+        setTimeout(() => {
+          el.style.color = "#ff0033";
+        }, 2000);
+
+        // PHASE 2 + 3 + FINAL
+        setTimeout(() => {
+          running = false;
+          clearInterval(interval);
+
+          const text = "ACCESS GRANTED";
+          let i = 0;
+          el.textContent = "";
+
+          const reveal = setInterval(() => {
+            el.textContent += text[i];
+            i++;
+
+            if (i >= text.length) {
+              clearInterval(reveal);
+
+              setTimeout(() => {
+                // show terminal (with error)
+                terminal.classList.add("show");
+
+                setTimeout(() => {
+                  // show input
+                  inputArea.classList.add("show");
+
+                  // IMPORTANT: DO NOT show download yet
+                  // only via command now
+                }, 1200);
+              }, 500);
+            }
+          }, 80);
+        }, 5000);
+      });
+    </script>
+  </body>
+</html>

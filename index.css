@@ -1,0 +1,96 @@
+body {
+  background-color: black;
+  color: #00ff9f;
+  font-family: "Courier New", monospace;
+  text-align: center;
+  padding-top: 100px;
+}
+
+.container {
+  width: 600px;
+  margin: auto;
+}
+
+h1 {
+  letter-spacing: 3px;
+}
+
+.subtitle {
+  opacity: 0.6;
+  animation: flicker 2s infinite;
+}
+
+.terminal {
+  border: 1px solid #00ff9f;
+  padding: 20px;
+  margin: 20px 0;
+  text-align: left;
+  min-height: 120px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: 1s ease;
+}
+
+.terminal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hidden {
+  color: black;
+}
+
+#glitch {
+  display: inline-block;
+}
+
+.locked {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: 1s ease;
+}
+
+.locked.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+input {
+  background: black;
+  border: 1px solid #00ff9f;
+  color: #00ff9f;
+  padding: 10px;
+  width: 60%;
+}
+
+button {
+  background: black;
+  border: 1px solid #00ff9f;
+  color: #00ff9f;
+  padding: 10px;
+  cursor: pointer;
+  font-family: "Courier New", monospace;
+}
+
+button:hover {
+  background: #00ff9f;
+  color: black;
+}
+
+#response {
+  margin-top: 10px;
+}
+
+@keyframes flicker {
+  0% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.2;
+  }
+}
